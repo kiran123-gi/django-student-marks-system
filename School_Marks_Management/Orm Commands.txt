@@ -1,0 +1,24 @@
+
+from app.models import StudentMarks
+>>> d1 = StudentMarks.objects.all()
+>>> d1
+<QuerySet [<StudentMarks: StudentMarks object (1)>, <StudentMarks: StudentMarks object (2)>, <StudentMarks: StudentMarks object (3)>, <StudentMarks: StudentMarks object (4)>, <StudentMarks: StudentMarks object (5)>]>
+>>> q2 = StudentMarks.objects.create(Student_RollNo = 16 ,Student_Name = "kfhuhug",Telugu_Marks=80,English_Marks = 90,Hindi_Marks=100,Maths_Marks = 80,Science_Marks = 90,Social_Marks = 100)
+ q2.save()
+>>> q2 = StudentMarks.objects.create(Student_RollNo = 17 ,Student_Name = "kyug",Telugu_Marks=80,English_Marks = 90,Hindi_Marks=100,Maths_Marks = 90,Science_Marks = 90,Social_Marks = 100)
+>>> q2.save()
+from django.db.models import Max,Min,Sum,Avg,Count
+q4 = StudentMarks.objects.aggregate(Max_Marks = Max("Telugu_Marks"))
+ q4
+{'Max_Marks': 100}
+q5 = StudentMarks.objects.aggregate(Avg_Marks = Avg("Telugu_Marks"))
+>>> q5
+{'Avg_Marks': 74.28571428571429}
+>>> q6 = StudentMarks.objects.aggregate(Min_Marks = Min("Telugu_Marks"))
+>>> q6
+{'Min_Marks': 30}
+>>> q7 = StudentMarks.objects.aggregate(Sum_Marks = Sum("Telugu_Marks"))
+>>> q7
+{'Sum_Marks': 520}
+q6 = StudentMarks.objects.filter(Student_Name = "kfhuhug").delete()
+>>> q6 = StudentMarks.objects.filter(Student_RollNo = "12").delete()
